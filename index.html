@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d1b4b;--paper:#f6f4ff;--card:#fff;--line:#d9d4f5;--accent:#4b3fe0;--accent-ink:#fff;--sun:#ffb81c;--sun-ink:#3b2a00;--muted:#5d5a85;--soft:#ece9ff}
-@media (prefers-color-scheme:dark){:root{--ink:#eceaff;--paper:#14122e;--card:#1e1b44;--line:#38336f;--accent:#9a90ff;--accent-ink:#14122e;--muted:#a9a5d6;--soft:#2a2660}}
+:root{--red:#d92d20;--red-soft:#fde8e6;--red-ink:#6b1710;--ink:#1d1b4b;--paper:#f6f4ff;--card:#fff;--line:#d9d4f5;--accent:#4b3fe0;--accent-ink:#fff;--sun:#ffb81c;--sun-ink:#3b2a00;--muted:#5d5a85;--soft:#ece9ff}
+@media (prefers-color-scheme:dark){:root{--red:#ff6b5e;--red-soft:#3d1a21;--red-ink:#ffd9d4;--ink:#eceaff;--paper:#14122e;--card:#1e1b44;--line:#38336f;--accent:#9a90ff;--accent-ink:#14122e;--muted:#a9a5d6;--soft:#2a2660}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif}
 main{max-width:780px;margin:0 auto;padding:30px 18px 60px}
@@ -54,12 +54,13 @@ select:focus,input[type=search]:focus{outline:3px solid var(--sun);border-color:
 .slots ul{margin:6px 0 0;padding-left:18px;font-size:.88rem;color:var(--muted)}
 .notes{margin:12px 0 0;padding:10px 0 0;border-top:1px dashed var(--line);font-size:.88rem;color:var(--muted);list-style:none}
 .notes li+li{margin-top:4px}
-.new{background:var(--soft);border-left:5px solid var(--sun);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:.92rem}
+.new{background:var(--red-soft);color:var(--red-ink);border:1.5px solid var(--red);border-left:6px solid var(--red);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:.92rem}
+.new b,.news b{color:var(--red)}
 .new p{margin:4px 0 0}
-.news{background:var(--soft);border-left:5px solid var(--sun);border-radius:10px;padding:12px 14px;margin:14px 0 0;font-size:.92rem}
+.news{background:var(--red-soft);color:var(--red-ink);border:1.5px solid var(--red);border-left:6px solid var(--red);border-radius:10px;padding:12px 14px;margin:14px 0 0;font-size:.95rem}
 .src{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
 .empty{text-align:center;padding:30px 10px;color:var(--muted)}
-details.ab{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:22px}
+details.ab{background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:12px 14px;margin-top:14px}
 details.ab summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:1rem}
 details.ab p,details.ab ol{font-size:.92rem;color:var(--muted)}
 details.ab ol{columns:2;padding-left:22px;margin:6px 0 0}
@@ -83,12 +84,8 @@ footer a{color:var(--accent);font-weight:600}
   </div>
   <p class="hint">Try: bcom program · bms · psychology · physics · german · bca</p>
   <div class="news" id="duNews"><b>DU change for 2027–28:</b> DU has approved merit on your <b>best three CUET subjects</b> (instead of four). A CUET <b>language score is no longer compulsory</b> for most courses, but you must have passed a language in Class 12. BA (Hons.) English needs English and BA (Hons.) Hindi needs Hindi. The official DU 2027–28 bulletin is still awaited.</div>
-  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
-  <p class="count" id="count" aria-live="polite"></p>
-  <div class="res" id="res"></div>
-
   <details class="ab" id="ab">
-    <summary>DU: what are List A and List B?</summary>
+    <summary>DU: what are List A and List B? (tap to see)</summary>
     <p><b>List A (languages):</b> Assamese, Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Sanskrit, Tamil, Telugu, Urdu.</p>
     <p><b>List B (domain subjects):</b></p>
     <ol>
@@ -102,6 +99,10 @@ footer a{color:var(--accent);font-weight:600}
     </ol>
     <p>You must appear in CUET in the subjects you studied or are studying in Class XII. Check the bulletin for details.</p>
   </details>
+  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="res" id="res"></div>
+
 
   <div class="warn"><b>Check before you register.</b> All data comes from each university’s official 2026–27 admission document (DU, BHU, Allahabad, JNU). NTA has not yet released the CUET 2027 bulletin, so rules can change for 2027. DU’s 2027–28 changes come from news reports on DU’s approved decision, so wait for DU’s official bulletin to confirm each course. Always confirm with the university’s latest bulletin before you fill your form. Data last checked: 20 November 2026.</div>
 
@@ -167,7 +168,7 @@ function buildChips(){
 function slotHTML(s){
   if(s.t==='lang')return `<li><span class="dot lang"></span><span><b>${esc(fix(s.x))}</b></span></li>`;
   if(s.t==='gat')return `<li><span class="dot gat"></span><span><b>General Aptitude Test</b></span></li>`;
-  if(s.t==='listb')return `<li><span class="dot listb"></span><span><b>${esc(s.x)}</b><small>Your choice, see the List B list below</small></span></li>`;
+  if(s.t==='listb')return `<li><span class="dot listb"></span><span><b>${esc(s.x)}</b><small>Your choice. Tap “List A and List B” at the top to see the list.</small></span></li>`;
   if(s.t==='pick'){
     const list=s.l&&s.l.length?`<details><summary>See allowed subjects (${s.l.length})</summary><ul>${s.l.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></details>`:'<small>Check the university bulletin for the allowed subjects</small>';
     return `<li><span class="dot pick"></span><span><b>${esc(s.x)}</b>${list}</span></li>`;
